@@ -4,7 +4,7 @@ These comparisons are open. Test each idea in a small fictional vault before cha
 
 | Reference | Question |
 | --- | --- |
-| COBRA | How should an agent locate the right knowledge base when several domains share a vault? |
+| [COBRA](COBRA.md) | Can two agents using the same index reliably retrieve their own approved sources when the domains have different permissions? |
 | GBrain | Which retrieval practices would help a new session find a reliable source? |
 | Obsidian second brain templates | Which navigation patterns still work in a plain Markdown reader? |
 | Knowledge wiki templates | How do contributors find the owner of a page and spot stale information? |

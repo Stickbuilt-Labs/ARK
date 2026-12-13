@@ -11,6 +11,8 @@
 
 Give each domain one clear starting point. Its index can point to records in several tools. Grant access at the source. A link or an instruction file cannot enforce permissions.
 
+For [COBRA domains](COBRA.md), name at least one knowledge base in each domain's own manifest. Reuse a shared index when its scope fits. A personal vault works on its own without a domain or manifest.
+
 ## What belongs where
 
 | If you have… | Record it as… | Keep it useful by… |
