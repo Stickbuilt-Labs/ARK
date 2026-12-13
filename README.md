@@ -8,6 +8,24 @@ A Markdown framework for building a knowledge base that people and AI agents can
 
 Start with a question you expect to ask again. *What am I trying to achieve? Why did we make that decision? Where do we keep the numbers?* Give the answer one home and link to it from wherever you need it.
 
+## Start with one message
+
+Send one of these to Grok Bot or another agent that can read the repository. Replace the brackets with your own details.
+
+**Create a private vault**
+
+> Use https://github.com/Stickbuilt-Labs/ARK and follow SETUP.md. Set up a [personal or team] knowledge base in [private repository or folder]. Check for an existing source first. Show me the plan before writing, then verify the approved setup.
+
+**Review an existing vault**
+
+> Use https://github.com/Stickbuilt-Labs/ARK and follow COMPATIBILITY.md. Review [repository or folder] read-only. Can a new agent find [a goal or decision] and tell where to update it? Show evidence, gaps and the smallest useful fixes. Keep my layout. Make no changes.
+
+**Using [COBRA](https://github.com/Stickbuilt-Labs/cobra)?** Add this to either request.
+
+> Also check the knowledge base references for [domain] in [manifest location]. Show me what the domain can reach and propose any missing references separately. Leave permissions and governance unchanged.
+
+An agent can follow the Markdown directly or use the optional [ARK bootstrap skill](skills/ark-bootstrap/SKILL.md). If the agent cannot reach GitHub, give it the instructions and relevant starter files directly.
+
 ## Choose a starting point
 
 | | Use it for | What you get |
@@ -17,7 +35,7 @@ Start with a question you expect to ask again. *What am I trying to achieve? Why
 
 Each folder stands on its own. Copy it into a private location or adopt just the parts you need in an existing vault. Both include an index, blank registers and instructions for agents.
 
-**[Set up a vault](SETUP.md)** · [Read the conventions](CONVENTIONS.md) · [See a worked example](examples/first-workshop.md)
+**[Set up a vault](SETUP.md)** · [Review compatibility](COMPATIBILITY.md) · [Connect a COBRA domain](COBRA.md) · [Read the conventions](CONVENTIONS.md)
 
 ## Try it with an agent
 
@@ -25,7 +43,7 @@ Once your agent has permission to edit your personal vault, try this.
 
 > Add a goal to teach my first workshop by October. I haven't picked a topic yet. Show me where you saved it.
 
-The agent can record that goal immediately. Once you choose a project, link it to the goal. If a team later hosts the workshop, its own vault can hold the event decisions and instructions.
+The agent can record that goal immediately. Once you choose a project, link it to the goal. See [how the workshop moves from a personal goal to a team decision](examples/first-workshop.md).
 
 ## Improving ARK
 
