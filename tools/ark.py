@@ -76,7 +76,7 @@ LINK = re.compile(r'\]\(\s*(?:<([^>]+)>|([^\s()<>]+))(?:\s+"[^"]*")?\s*\)|\]\(|\
 def link_status(root, parent, target):
     if not target or re.match(r"^(https?://|mailto:)", target, re.I):
         return "unverified"
-    raw = re.split(r"[?#]", target, 1)[0]
+    raw = re.split(r"[?#]", target, maxsplit=1)[0]
     if not raw or re.search(r"%(?![0-9a-fA-F]{2})", raw):
         return "unverified"
     try:
