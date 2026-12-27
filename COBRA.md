@@ -1,6 +1,6 @@
 # Connect a COBRA domain
 
-[COBRA](https://github.com/Stickbuilt-Labs/cobra) defines who acts, within which domain and under what authority. ARK helps organize the knowledge those people and agents use. Each works independently.
+[COBRA](https://github.com/Stickbuilt-Labs/cobra) defines who acts, within which domain and under what authority. ARK helps organize the knowledge those people and agents use. Each works independently. Scull can present a domain-first personal vault through customizable surfaces; see [the compatibility contract](SCULL.md). Physical folder discovery is not an approved COBRA domain or agent assignment.
 
 ## Use the existing domain manifest
 

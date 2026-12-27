@@ -20,6 +20,10 @@ An ARK review answers a practical question. Can a new person or agent find an au
 
 For each applicable check mark **met** with evidence, **gap** with an observed problem or **unknown** with the missing test or access. Skip an irrelevant use case with a reason. Empty templates alone leave retrieval untested.
 
+## Optional Scull review
+
+For a personal vault intended for Scull, use the [domain-first compatibility and acceptance checks](SCULL.md). Keep folder discovery, source mapping, renderer capabilities, authority and actual access separate. A detected folder or local index does not prove specialized surface support; report untested adapters and permissions as unknown. Never move files merely to pass discovery.
+
 ## Report
 
 Return a brief private report. Use **compatible for the tested scope** only if every applicable ARK check is met. Use **gaps found** for any observed gap, retaining any unknowns. Otherwise use **inconclusive** when evidence is missing. This is a scoped review without certification or a score.

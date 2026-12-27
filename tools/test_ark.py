@@ -39,6 +39,47 @@ class ArkTests(unittest.TestCase):
         self.cli("init", "team", self.vault, code=1)
         self.assertFalse(list(self.vault.iterdir()))
 
+    def test_domain_first_starter_and_nested_links(self):
+        self.cli("init", "personal-domains", self.vault)
+        expected = {
+            "README.md", "AGENTS.md", "health/README.md", "health/fitness/README.md",
+            "finance/README.md", "travel/README.md", "goals/README.md",
+            "projects/README.md", "people/README.md",
+        }
+        actual = {p.relative_to(self.vault).as_posix() for p in self.vault.rglob("*") if p.is_file()}
+        self.assertEqual(expected, actual)
+        domains = {p.split("/")[0] for p in actual if "/" in p and p.endswith(".md")}
+        self.assertEqual(domains, {"health", "finance", "travel", "goals", "projects", "people"})
+        for path in sorted(actual - {"AGENTS.md"}):
+            report = json.loads(self.cli("check", self.vault, "--index", path, "--json"))
+            self.assertEqual(report["issues"], [], path)
+        manifest = self.base / "domain.json"
+        manifest.write_text(json.dumps({"knowledge_base_refs": ["health/README.md"]}))
+        report = json.loads(self.cli("check", self.vault, "--index", "health/README.md",
+                                     "--cobra", manifest, "health/README.md", "--json"))
+        self.assertEqual(report["cobra_reference"], "listed")
+        before = {p.relative_to(self.vault): p.read_bytes() for p in self.vault.rglob("*") if p.is_file()}
+        self.cli("init", "personal-domains", self.vault, code=1)
+        self.assertEqual(before, {p.relative_to(self.vault): p.read_bytes() for p in self.vault.rglob("*") if p.is_file()})
+
+    def test_domain_first_copy_uses_explicit_allowlist(self):
+        source = self.base / "architectures" / "personal-domains"
+        self.cli("init", "personal-domains", self.base / "domain-original")
+        source.parent.mkdir()
+        (self.base / "domain-original").rename(source)
+        (self.base / "tools").mkdir()
+        self.script = Path(shutil.copy(self.script, self.base / "tools"))
+        (source / "health" / "fitness" / "unapproved.md").write_text("Fixture only")
+        (source / "health" / "fitness" / "credentials.json").write_text("Fixture only")
+        self.cli("init", "personal-domains", self.vault)
+        self.assertFalse((self.vault / "health/fitness/unapproved.md").exists())
+        self.assertFalse((self.vault / "health/fitness/credentials.json").exists())
+        self.assertEqual(len(list(self.vault.rglob("*.md"))), 9)
+        (source / "health" / "fitness" / "README.md").unlink()
+        (source / "health" / "fitness" / "README.md").symlink_to(source / "AGENTS.md")
+        self.cli("init", "personal-domains", self.base / "unsafe-domain", code=1)
+        self.assertFalse((self.base / "unsafe-domain").exists())
+
     def test_clean_allowlist_and_symlinks(self):
         source = self.base / "architectures" / "personal"
         self.cli("init", "personal", self.base / "original")

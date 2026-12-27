@@ -11,6 +11,7 @@ from urllib.parse import unquote
 STARTERS = Path(__file__).resolve().parents[1] / "architectures"
 SECTIONS = {
     "personal": ("areas", "goals", "people", "projects"),
+    "personal-domains": ("health", "health/fitness", "finance", "travel", "goals", "projects", "people"),
     "team": ("decisions", "domains", "goals", "runbooks"),
 }
 
@@ -64,7 +65,7 @@ def init(starter, dest):
     for name, data in files.items():
         out = dest / name
         if out.parent != dest:
-            out.parent.mkdir(mode=0o700)
+            out.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with out.open("xb") as f:
             f.write(data)
 
@@ -130,7 +131,7 @@ def check_reference(manifest, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    create = commands.add_parser("init", help="Copy six files to a new directory")
+    create = commands.add_parser("init", help="Copy the selected starter to a new directory")
     create.add_argument("starter", choices=SECTIONS)
     create.add_argument("dest", type=Path)
     verify = commands.add_parser("check", help="Check entry points and local inline link paths")
@@ -153,7 +154,8 @@ def main():
         except OSError:
             print("Copy failed. Check the parent directory and permissions. A partial copy may remain.")
             return 1
-        print(f"Created {args.starter} vault with six starter files.")
+        count = "six" if args.starter in ("personal", "team") else str(len(SECTIONS[args.starter]) + 2)
+        print(f"Created {args.starter} vault with {count} starter files.")
         return 0
 
     report = check(args.vault, args.index, args.guide)

@@ -9,6 +9,8 @@
 | Repository | A versioned place to store files. A vault can live in a repository or in an ordinary folder. |
 | Domain | A scope of responsibility with an owner. Several domains can use the same knowledge base. |
 
+For a domain-first personal vault, make enduring areas discoverable as top-level Markdown folders with their own indexes. See [Scull compatibility](SCULL.md). A cross-domain register or UI surface is not automatically a COBRA domain; governance and permissions remain independent.
+
 Give each domain one clear starting point. Its index can point to records in several tools. Grant access at the source. A link or an instruction file cannot enforce permissions.
 
 For [COBRA domains](COBRA.md), name at least one knowledge base in each domain's own manifest. Reuse a shared index when its scope fits. A personal vault works on its own without a domain or manifest.
